@@ -58,7 +58,7 @@ study-sync-engine/
 ## Installation
 
 ```bash
-git clone https://github.com/VARMAD07/study-sync-engine.git
+git clone https://github.com/dnti07/study-sync-engine.git
 cd study-sync-engine
 pip install -r requirements.txt
 python src/main.py
