@@ -7,3 +7,6 @@ dist/
 venv/
 .idea/
 .vscode/
+logs/
+.venv/
+.ruff_cache/

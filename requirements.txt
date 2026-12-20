@@ -1,0 +1,4 @@
+Pillow>=10.3,<14
+PyPDF2==3.0.1
+pytesseract>=0.3.13,<0.4
+watchdog>=5,<7

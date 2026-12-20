@@ -1,7 +1,9 @@
-import os
+import re
+import subprocess
 import platform
 import json
 from pathlib import Path
+
 
 class FocusMode:
     def __init__(self):
@@ -20,7 +22,7 @@ class FocusMode:
                 "Steam": {"exe": "steam.exe", "active": True},
                 "Spotify": {"exe": "spotify.exe", "active": False},
                 "WhatsApp": {"exe": "whatsapp.exe", "active": True},
-                "Epic Games": {"exe": "epicgameslauncher.exe", "active": True}
+                "Epic Games": {"exe": "epicgameslauncher.exe", "active": True},
             }
             self.save_hitlist()
 
@@ -31,19 +33,26 @@ class FocusMode:
     def engage(self, silent=False):
         if platform.system() != "Windows":
             return ["⚠️ Focus Mode currently only supports Windows."]
-        
+
         self.load_hitlist()
         log = []
-        
+
         for app_name, data in self.distractions.items():
             if data["active"]:
                 exe_name = data["exe"]
-                result = os.system(f"taskkill /f /im {exe_name} /t >nul 2>&1")
+                if not re.fullmatch(r"[a-zA-Z0-9_ .-]+\.exe", exe_name, re.I):
+                    continue
+                result = subprocess.run(
+                    ["taskkill", "/f", "/im", exe_name, "/t"],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                ).returncode
                 if result == 0:
                     # Log the clean name, not the exe
                     log.append(f"🛑 Snipped: {app_name}")
-                    
+
         if not log and not silent:
             log.append("✨ No distractions found. Environment clean.")
-            
+
         return log

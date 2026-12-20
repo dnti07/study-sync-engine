@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['src\\main.py'],
+    ['src/main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[("src/web", "web"), ("src/config.json", "."), ("src/hitlist.json", ".")],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

@@ -1,109 +1,41 @@
-# StudySyncEngine 🚀
+# StudySync Engine
 
-StudySyncEngine is a Python-based desktop workspace organizer designed for students managing large amounts of study material and digital clutter.
+**Version 2 · Focus room** &nbsp; / &nbsp; [Version 1 · Original desktop application](https://github.com/dnti07/study-sync-engine/tree/v1-original)
 
-The application monitors folders in real time, analyzes incoming files using text extraction and OCR, and automatically organizes documents into subject-based directories. It also includes a lightweight focus mode that helps reduce distractions during study sessions.
+A local study workspace by [Mohammad Hammad Faridi](https://github.com/dnti07). Set a single intention, study against a quiet clock and sort the notes afterwards.
 
-The goal of the project is simple: reduce friction in digital study environments and make academic workflows easier to manage.
+![A brass and green mechanical focus timer, local session counts and the file desk shortcut](docs/preview.jpg)
 
----
+## Start the desk
 
-## Features
+Use Python 3.10 or later in a virtual environment. Run these commands from the project folder.
 
-- Real-time folder monitoring using Watchdog
-- OCR support for scanned notes and image-based documents
-- Automatic subject-wise file organization
-- Lightweight focus mode for reducing distractions
-- Local study statistics tracking
-- Modular event-driven architecture
-
----
-
-## Architecture
-
-```text
-Watchdog → Scanner → Broker → Engine → UI
-                     ↓
-                 Focus Guard
-```
-
----
-
-## Project Structure
-
-```text
-study-sync-engine/
-│
-├── src/
-│   ├── main.py            # Application entry point
-│   ├── gui.py             # Tkinter dashboard interface
-│   ├── engine.py          # File organization engine
-│   ├── scanner.py         # Text extraction and OCR pipeline
-│   ├── watcher.py         # Real-time filesystem monitoring
-│   ├── broker.py          # Event messaging system
-│   ├── focus.py           # Focus mode process controller
-│   ├── stats.py           # Study statistics tracker
-│   └── logger.py          # Logging and diagnostics
-│
-├── tests/                 # Test modules
-├── requirements.txt       # Project dependencies
-├── config.json            # File categorization rules
-├── .gitignore
-├── .gitattributes
-└── README.md
-```
-
----
-
-## Installation
-
-```bash
-git clone https://github.com/dnti07/study-sync-engine.git
-cd study-sync-engine
-pip install -r requirements.txt
+```sh
+python -m pip install -r requirements.txt
 python src/main.py
 ```
 
----
+The desk opens at [127.0.0.1:8722](http://127.0.0.1:8722/). Ctrl+C stops the server. The local service is for one trusted user. Keep it on loopback.
 
-## Example Workflow
+To explore without installing Python, open [src/web/index.html](src/web/index.html) in a downloaded copy. The browser edition supports the timer, journal, filename suggestions and CSV export. Only the Python edition can read file contents, move files or undo filing.
 
-1. A lecture PDF or image is added to the monitored folder
-2. Watchdog detects the new filesystem event
-3. Text extraction or OCR scanning begins
-4. Keywords are matched against configured subject rules
-5. The file is moved into its matching directory
-6. Study statistics are updated locally
+## Three parts of a study session
 
----
+- **Focus room** offers 15, 25, 50 and 90 minutes with pause, resume and reset. Keep the tab open. The remaining time uses a deadline so it can catch up after the tab sleeps.
+- **File desk** previews up to 200 visible files in one folder. Paste its full path, check the proposed destinations, change individual folders or leave files in place. Select **File selected** only after reviewing the plan.
+- **Journal** keeps up to 100 completed sessions in this browser and shows the last seven days. Clearing browser storage also clears this history. Folder paths and file lists stay out of the journal.
 
-## Design Decisions
+## Filing rules
 
-- Tkinter was chosen to keep the application lightweight and easy to run locally.
-- OCR support was added because many lecture notes are image-based scans rather than searchable PDFs.
-- The pub/sub broker was introduced after direct UI updates started causing interface freezes during larger scans.
-- Watchdog allows the engine to react instantly to filesystem events without requiring manual refreshes.
+Use a test folder first and keep a separate backup of valuable work. Configure categories and keyword lists in [config.json](src/config.json). The local edition checks filenames first. Optional content scanning examines up to three PDF pages and can read images through Tesseract with English or Japanese language data installed. Add Tesseract to PATH. Only scan trusted files. Files over 15 MiB skip content scanning. Unknown or ambiguous matches need a manual choice.
 
----
+The desk checks the review ticket, filename, destination, file identity, size and modification time. It creates the destination using an exclusive hard link before removing the source name. Existing targets, changed files, linked paths and unsupported filesystems are skipped. A power failure between these two steps can leave both names. **Undo** covers the last successful batch while the Python process is running, provided the files still match and their original paths are free. Avoid simultaneous edits during filing.
 
-## Current Limitations
+## Development and compatibility
 
-- OCR accuracy depends heavily on image quality
-- Currently optimized for Windows systems
-- Large batch scans may temporarily slow the interface
+- [filing.py](src/filing.py) handles review, filing and undo. [scanner.py](src/scanner.py) handles text extraction.
+- [src/web](src/web) contains the responsive desk, the SVG clock and local font licenses. Motion respects the operating system setting.
+- Run `python -m unittest` for file safety and loopback request checks.
+- `python src/main.py --classic` opens the Tkinter interface with the original folder watcher and Windows focus controls. Classic auto-filing and force-closing selected processes can affect unsaved work. V2 leaves running applications alone and only files on request.
 
----
-
-## Future Improvements
-
-- Semantic document classification
-- Cloud synchronization support
-- Cross-device session persistence
-- Improved OCR accuracy for handwritten notes
-- Expanded analytics and productivity tracking
-
----
-
-## License
-
-This project is currently intended for educational and personal use.
+See [LICENSE](LICENSE) for the software license.

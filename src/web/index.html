@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="desk" content="__SESSION__" />
+    <title>StudySync Engine · The focus room</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <circle cx="24" cy="24" r="20" />
+          <ellipse
+            cx="24"
+            cy="24"
+            rx="10"
+            ry="20"
+            transform="rotate(45 24 24)"
+          />
+          <path
+            d="M24 4Q12 14 24 24Q36 34 24 44M4 24Q14 36 24 24Q34 12 44 24"
+          />
+          <circle cx="24" cy="24" r="2" /></svg
+        >StudySync <small>Engine</small>
+      </div>
+      <nav aria-label="Desk">
+        <button data-tab="focus" aria-pressed="true">Focus room</button
+        ><button data-tab="files">File desk</button
+        ><button data-tab="journal">Journal</button>
+      </nav>
+      <div class="pill" id="mode"></div>
+    </header>
+    <main>
+      <section id="focus">
+        <div class="room">
+          <div class="copy stack">
+            <div class="kicker" id="today"></div>
+            <h1>One thing<br /><em>at a time.</em></h1>
+            <div class="task">
+              <label class="label" for="goal">Your intention</label
+              ><input
+                id="goal"
+                placeholder="What will you work on?"
+                maxlength="78"
+                autocomplete="off"
+              />
+            </div>
+            <div class="actions presets" aria-label="Focus length">
+              <button data-min="15">15 min</button
+              ><button data-min="25" aria-pressed="true">25 min</button
+              ><button data-min="50">50 min</button
+              ><button data-min="90">90 min</button>
+            </div>
+            <div class="actions">
+              <button id="play" class="primary">Start focus</button
+              ><button class="link" id="reset">Reset</button>
+            </div>
+          </div>
+          <div id="instrument">
+            <div class="dial" aria-hidden="true"></div>
+            <div class="readout">
+              <span class="kicker" id="status">Ready</span
+              ><output aria-live="off" role="timer" id="time">25:00</output
+              ><span class="label" id="length">25 minutes</span>
+            </div>
+          </div>
+        </div>
+        <div class="row strip">
+          <div class="metrics">
+            <div>
+              <small>Today</small>
+              <h2 id="minutes">0 min</h2>
+            </div>
+            <div>
+              <small>Sessions</small>
+              <h2 id="count">0</h2>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="folder" aria-hidden="true">
+              <svg
+                width="48"
+                height="44"
+                viewBox="0 0 48 44"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path d="M2 35V6H18L23 11H43V16M3 35L9 16H47L41 35Z" />
+                <path d="M6 12H18L20 14" />
+              </svg>
+            </div>
+            <div>
+              <h2>Sort your notes</h2>
+              <p>Review every destination before filing.</p>
+            </div>
+          </div>
+          <button data-tab="files">
+            Open file desk <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+      <section id="files" hidden>
+        <div class="intro stack">
+          <small>02 &nbsp; / &nbsp; File desk</small>
+          <h1>Bring notes <em>into order.</em></h1>
+          <p id="explain"></p>
+        </div>
+        <div id="server" hidden>
+          <form id="scan" class="stack panel">
+            <label for="path">Study folder · full path</label>
+            <div class="path">
+              <input
+                type="text"
+                id="path"
+                required
+                placeholder="C:\Users\Student\Downloads\Notes"
+              /><button class="primary">Preview folder</button>
+            </div>
+            <label class="actions"
+              ><input type="checkbox" id="deep" />Read trusted PDFs and images
+              for keywords (optional)</label
+            >
+            <p>
+              Checks the first three PDF pages and uses local Tesseract for
+              images. Large or unreadable files fall back to their names and
+              types.
+            </p>
+          </form>
+        </div>
+        <div id="offline" class="panel stack" hidden>
+          <label for="pick">Choose study files from this device</label
+          ><input id="pick" type="file" multiple />
+          <div class="actions">
+            <button id="example">Try example filenames</button>
+          </div>
+        </div>
+        <div class="row line">
+          <h2 id="queue">Review</h2>
+          <button id="undo" hidden>Undo last filing</button>
+        </div>
+        <p id="summary" role="status">No files selected.</p>
+        <div id="rows"></div>
+        <div class="actions line">
+          <button id="commit" class="primary" disabled>File selected</button
+          ><button id="export" disabled>Export plan · CSV</button>
+        </div>
+      </section>
+      <section id="journal" hidden>
+        <div class="intro stack">
+          <small>03 &nbsp; / &nbsp; Journal</small>
+          <h1>Time <em>well spent.</em></h1>
+          <p id="storage"></p>
+        </div>
+        <div class="split">
+          <div id="sessions" class="stack"></div>
+          <div class="panel stack">
+            <h2>Last seven days</h2>
+            <div id="week"></div>
+            <p>Total focus minutes by local completion date.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>StudySync Engine &nbsp; / &nbsp; Volume II</span
+      ><a href="https://github.com/dnti07/study-sync-engine/tree/v1-original"
+        >Version 1 ↗</a
+      >
+    </footer>
+    <div role="status" id="notice"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
