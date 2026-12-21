@@ -1,6 +1,6 @@
 # StudySync Engine
 
-**Version 2 · Focus room** &nbsp; / &nbsp; [Version 1 · Original desktop application](https://github.com/dnti07/study-sync-engine/tree/v1-original)
+**Version 2 · Focus room** &nbsp; / &nbsp; [Try the browser edition](https://dnti07.github.io/resume/studio/study.html) &nbsp; / &nbsp; [Version 1 · Original desktop application](https://github.com/dnti07/study-sync-engine/tree/v1-original)
 
 A local study workspace by [Mohammad Hammad Faridi](https://github.com/dnti07). Set a single intention, study against a quiet clock and sort the notes afterwards.
 
