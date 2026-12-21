@@ -10,3 +10,7 @@ venv/
 logs/
 .venv/
 .ruff_cache/
+
+.desktop-env/
+*.sqlite*
+*.db*

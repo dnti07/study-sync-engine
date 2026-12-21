@@ -1,4 +1,25 @@
-# StudySync Engine
+# StudySync Engine · Version 3
+
+A native Python study room by [Mohammad Hammad Faridi](https://github.com/dnti07). Plan a session, start the brass clock, save a short reflection and file the work you produced.
+
+[Desktop guide](docs/DESKTOP.md) · [Windows builds](https://github.com/dnti07/study-sync-engine/actions/workflows/desktop.yml) · [Version 2 snapshot](https://github.com/dnti07/study-sync-engine/tree/v2-original) · [Original Version 1](https://github.com/dnti07/study-sync-engine/tree/v1-original)
+
+![Native Qt focus room with a hand-drawn timer and clearly marked sample week](docs/desktop.jpg)
+
+Open **Start-StudySync.cmd** on Windows with Python 3.12, or run the following in a virtual environment.
+
+```sh
+python -m pip install -r requirements-desktop.txt
+python src/desktop.py
+```
+
+The default launcher opens the Python desktop. PySide6 draws the dial and weekly progress in a native window. SQLite saves plans, paused timers and journal entries. The file desk previews proposed moves and waits for confirmation. Optional extraction runs locally. Test filing on spare files because it changes their actual locations.
+
+**Developer checks** run with `python -m unittest` and `python desktop_check.py`. [The desktop guide](docs/DESKTOP.md) explains storage, backups and the limits of undo.
+
+---
+
+## The earlier browser edition
 
 **Version 2 · Focus room** &nbsp; / &nbsp; [Try the browser edition](https://dnti07.github.io/resume/studio/study.html) &nbsp; / &nbsp; [Version 1 · Original desktop application](https://github.com/dnti07/study-sync-engine/tree/v1-original)
 
@@ -12,7 +33,7 @@ Use Python 3.10 or later in a virtual environment. Run these commands from the p
 
 ```sh
 python -m pip install -r requirements.txt
-python src/main.py
+python src/main.py --web
 ```
 
 The desk opens at [127.0.0.1:8722](http://127.0.0.1:8722/). Ctrl+C stops the server. The local service is for one trusted user. Keep it on loopback.

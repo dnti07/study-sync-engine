@@ -46,8 +46,14 @@ def classic():
 if __name__ == "__main__":
     if "--classic" in sys.argv:
         classic()
-    else:
+    elif "--web" in sys.argv:
+        sys.argv.remove("--web")
         from desk import serve
         from filing import FilingDesk
 
         serve(FilingDesk().dispatch, 8722)
+
+    else:
+        from desktop import run
+
+        sys.exit(run())

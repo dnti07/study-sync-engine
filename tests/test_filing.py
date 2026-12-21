@@ -74,6 +74,9 @@ class StudyNotes(unittest.TestCase):
                 self.desk.dispatch(self.prepare())
             self.assertEqual(list(Path(other).iterdir()), [])
 
+    def test_tied_subject_keywords_need_a_decision(self):
+        self.assertIsNone(self.desk.scanner._analyze_text("velocity calculus"))
+
     def test_ambiguous_pdf(self):
         (self.root / "example.pdf").write_bytes(b"not a PDF")
         self.assertFalse(

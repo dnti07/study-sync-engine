@@ -70,6 +70,6 @@ class DocumentScanner:
                 scores[category] += text.count(word)
 
         best_match = max(scores, key=scores.get)
-        if scores[best_match] > 0:
+        if scores[best_match] > 0 and list(scores.values()).count(scores[best_match]) == 1:
             return best_match
         return None

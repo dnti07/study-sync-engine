@@ -1,0 +1,53 @@
+name: Native desktop
+on:
+  push:
+    branches: [main, python-desktop]
+    paths: ["*.py", "requirements-desktop.txt", "src/**", "tests/**", "Start-StudySync.cmd", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-desktop.txt
+      - name: Install native runtime
+        run: python -m pip install -r requirements-desktop.txt pyinstaller==6.22.3
+      - name: Test the application in an isolated workspace
+        run: |
+          python -m unittest -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop_check.py
+      - name: Package the native application
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --onedir
+          --paths src --name "StudySync-Engine"
+          --add-data "src/native/fonts:native/fonts"
+          --add-data "src/config.json:."
+          --exclude-module tkinter --exclude-module PySide6.QtWebEngineWidgets
+          --exclude-module PySide6.QtWebEngineCore
+          src/desktop.py
+      - name: Launch the packaged executable and check its exit code
+        run: |
+          $folder = "dist/StudySync-Engine"
+          Copy-Item LICENSE "$folder/LICENSE.txt"
+          Copy-Item docs/DESKTOP.md "$folder/READ-ME.md"
+          $process = Start-Process -FilePath "$folder/StudySync-Engine.exe" -ArgumentList '--smoke' -PassThru
+          if (-not $process.WaitForExit(90000)) { $process.Kill(); throw "Packaged application timed out" }
+          if ($process.ExitCode -ne 0) { throw "Packaged application failed" }
+          $web = Get-ChildItem $folder -Recurse -Include *.html,*.db,*.env
+          if ($web) { throw "Unexpected files found in package" }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StudySync-Engine-Windows-x64
+          path: dist/StudySync-Engine
+          if-no-files-found: error
+          retention-days: 90
