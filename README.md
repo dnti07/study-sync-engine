@@ -1,5 +1,7 @@
 # StudySync Engine · Version 3
 
+**[How the code works](CODE_GUIDE.md)** · Trace the focus timer, journal recovery and a reversible file move.
+
 A native Python study room by [Mohammad Hammad Faridi](https://github.com/dnti07). Plan a session, start the brass clock, save a short reflection and file the work you produced.
 
 [Desktop guide](docs/DESKTOP.md) · [Windows builds](https://github.com/dnti07/study-sync-engine/actions/workflows/desktop.yml) · [Version 2 snapshot](https://github.com/dnti07/study-sync-engine/tree/v2-original) · [Original Version 1](https://github.com/dnti07/study-sync-engine/tree/v1-original)
